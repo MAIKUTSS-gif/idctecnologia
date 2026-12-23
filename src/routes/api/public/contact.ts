@@ -60,6 +60,7 @@ export const Route = createFileRoute("/api/public/contact")({
 
         try {
           await sendInternalNotice({
+            kind: isQuote ? "presupuesto" : "consulta",
             html: internalEmail({
               logoUrl,
               heading: isQuote ? "Nueva solicitud de presupuesto" : "Nueva consulta web",

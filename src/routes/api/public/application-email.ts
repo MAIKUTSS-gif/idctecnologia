@@ -58,6 +58,7 @@ export const Route = createFileRoute("/api/public/application-email")({
 
         try {
           await sendInternalNotice({
+            kind: "candidatura",
             html: internalEmail({
               logoUrl,
               heading: "Nueva candidatura",

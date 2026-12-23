@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { z } from "zod";
 
 /**
  * Envío de correo SMTP exclusivamente server-side.
@@ -54,12 +55,42 @@ export function logEmailError(kind: string, error: unknown) {
   console.error(`[email] fallo al enviar "${kind}" (code: ${code})`);
 }
 
-/** Aviso interno: siempre a EMAIL_NOTIFICATIONS. */
-export async function sendInternalNotice(opts: { subject: string; text: string; replyTo?: string; html?: string }) {
+type InternalNoticeKind = "consulta" | "presupuesto" | "candidatura";
+
+const INTERNAL_NOTICE_ENV = {
+  consulta: "EMAIL_TO_CONSULTAS",
+  presupuesto: "EMAIL_TO_PRESUPUESTOS",
+  candidatura: "EMAIL_TO_CANDIDATURAS",
+} as const;
+
+const emailSchema = z.string().trim().email().max(255);
+
+function parseRecipients(value: string | undefined): string[] {
+  return (value ?? "")
+    .split(",")
+    .map((address) => address.trim())
+    .filter((address) => emailSchema.safeParse(address).success);
+}
+
+function getInternalRecipients(kind: InternalNoticeKind, fallback: string): string[] {
+  const configured = parseRecipients(process.env[INTERNAL_NOTICE_ENV[kind]]);
+  const recipients = configured.length > 0 ? configured : parseRecipients(fallback);
+  if (recipients.length === 0) throw new Error("SMTP_CONFIG_MISSING");
+  return recipients;
+}
+
+/** Aviso interno: destinatario elegido en servidor según su tipo. */
+export async function sendInternalNotice(opts: {
+  kind: InternalNoticeKind;
+  subject: string;
+  text: string;
+  replyTo?: string;
+  html?: string;
+}) {
   const { transporter, from, notifications } = getTransport();
   await transporter.sendMail({
     from,
-    to: notifications,
+    to: getInternalRecipients(opts.kind, notifications),
     subject: clean(opts.subject),
     text: opts.text,
     html: opts.html ?? toHtml(opts.text),

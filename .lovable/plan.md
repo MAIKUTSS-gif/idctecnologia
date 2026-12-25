@@ -18,6 +18,7 @@
    - Rechazar mensajes con más de un enlace. Reconocer enlaces por `http`/`https`, `www.` y esquemas con `://`, contando una sola vez los prefijos de un mismo enlace. Permitir cero o un enlace.
    - Ejecutar estas comprobaciones antes de cualquier envío de correo y, en Candidatura, antes de consultar la oferta.
    - Para estos rechazos devolver HTTP 200 con `{ "ok": true }`, igual que un envío normal, sin aviso interno ni confirmación.
+   - Registrar en el log del servidor una línea breve por cada rechazo de estos filtros: «Envío descartado por filtro antispam: contacto» o «Envío descartado por filtro antispam: candidatura», sin ningún dato del formulario.
    - No añadir un campo Empresa al formulario de candidatura ni filtrar el campo LinkedIn, que admite legítimamente una URL.
 
 3. **Confirmaciones genéricas**
@@ -42,6 +43,7 @@ Sin cambios en destinatarios, remitente, Reply-To, SMTP, formularios visibles, d
 - Pruebas de cada indicador prohibido en Nombre/Empresa y nombre/apellidos, incluyendo mayúsculas.
 - Pruebas de mensajes con cero, uno y dos enlaces, y de un solo enlace con varios prefijos reconocibles.
 - Pruebas de llamadas directas a ambos endpoints: los rechazos devuelven el éxito normal y no invocan ninguno de los dos envíos de correo.
+- Comprobar que cada rechazo por filtro escribe la línea de log correspondiente y que esta no contiene datos del formulario.
 - Pruebas del campo oculto y del tiempo ausente, inferior a 3 segundos y válido en Contacto.
 - Comprobar que las confirmaciones no repiten datos de la solicitud y que los avisos internos de los casos admitidos los conservan, usando envíos simulados, sin correos reales.
 - Ejecutar el typecheck y `npm run build` y comunicar el resultado, los archivos modificados y que las protecciones del punto 1 ya estaban en el servidor, con la salvedad del tiempo opcional.

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import {
   formatFields,
+  isSpamContent,
   logEmailError,
   sendInternalNotice,
   sendUserConfirmation,
@@ -42,7 +43,8 @@ export const Route = createFileRoute("/api/public/contact")({
         const d = parsed.data;
 
         // Antispam: honeypot relleno o envío demasiado rápido → OK silencioso.
-        if (d.website || (typeof d.elapsed === "number" && d.elapsed < 3000)) {
+        if (d.website || typeof d.elapsed !== "number" || d.elapsed < 3000 || isSpamContent([d.name, d.company], d.message)) {
+          console.info("Envío descartado por filtro antispam: contacto");
           return Response.json({ ok: true });
         }
 
@@ -90,7 +92,6 @@ export const Route = createFileRoute("/api/public/contact")({
             html: confirmationEmail({
               logoUrl,
               heading: isQuote ? "Hemos recibido tu solicitud" : "Hemos recibido tu consulta",
-              name: d.name,
               paragraphs: isQuote
                 ? [
                     "Hemos recibido correctamente tu solicitud de presupuesto.",
@@ -107,8 +108,8 @@ export const Route = createFileRoute("/api/public/contact")({
               ? "Hemos recibido tu solicitud - IDC Tecnología"
               : "Hemos recibido tu consulta - IDC Tecnología",
             text: isQuote
-              ? `Hola ${d.name},\n\nHemos recibido correctamente tu solicitud de presupuesto.\n\nNuestro equipo revisará la información facilitada y se pondrá en contacto contigo.\n\nEste es un mensaje automático. Por favor, no respondas a este correo.\n\nGracias por confiar en IDC Tecnología.`
-              : `Hola ${d.name},\n\nHemos recibido correctamente tu consulta a través de la web de IDC Tecnología.\n\nNuestro equipo revisará la información y se pondrá en contacto contigo lo antes posible.\n\nEste es un mensaje automático. Por favor, no respondas a este correo.\n\nGracias por contactar con IDC Tecnología.`,
+              ? `Hola,\n\nHemos recibido correctamente tu solicitud de presupuesto.\n\nNuestro equipo revisará la información facilitada y se pondrá en contacto contigo.\n\nEste es un mensaje automático. Por favor, no respondas a este correo.\n\nGracias por confiar en IDC Tecnología.`
+              : `Hola,\n\nHemos recibido correctamente tu consulta a través de la web de IDC Tecnología.\n\nNuestro equipo revisará la información y se pondrá en contacto contigo lo antes posible.\n\nEste es un mensaje automático. Por favor, no respondas a este correo.\n\nGracias por contactar con IDC Tecnología.`,
           });
         } catch (error) {
           logEmailError(isQuote ? "presupuesto-confirmacion" : "contacto-confirmacion", error);

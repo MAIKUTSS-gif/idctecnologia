@@ -55,6 +55,13 @@ export function logEmailError(kind: string, error: unknown) {
   console.error(`[email] fallo al enviar "${kind}" (code: ${code})`);
 }
 
+/** Filtro de contenido previo a cualquier envío de correo. */
+export function isSpamContent(names: string[], message?: string): boolean {
+  if (names.some((name) => /http|www\.|:\/\/|@/i.test(name))) return true;
+  const links = (message ?? "").match(/(?:[a-z][a-z0-9+.-]*:\/\/|https?:\/\/|www\.)[^\s<>"']*/gi) ?? [];
+  return links.length > 1;
+}
+
 type InternalNoticeKind = "consulta" | "presupuesto" | "candidatura";
 
 const INTERNAL_NOTICE_ENV = {

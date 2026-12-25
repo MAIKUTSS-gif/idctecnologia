@@ -92,12 +92,11 @@ export function layout(opts: { preheader: string; logoUrl: string | null; body: 
 export function confirmationEmail(o: {
   logoUrl: string | null;
   heading: string;
-  name: string;
   paragraphs: string[];
 }) {
   const body =
     title(o.heading) +
-    paragraph(`Hola, ${o.name}`) +
+    paragraph("Hola,") +
     receivedBadge() +
     o.paragraphs.map(paragraph).join("") +
     autoNotice();

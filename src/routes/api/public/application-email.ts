@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import {
   formatFields,
+  isSpamContent,
   logEmailError,
   sendInternalNotice,
   sendUserConfirmation,
@@ -37,7 +38,10 @@ export const Route = createFileRoute("/api/public/application-email")({
         if (!parsed.success) return Response.json({ ok: false }, { status: 400 });
 
         const d = parsed.data;
-        if (d.website) return Response.json({ ok: true });
+        if (d.website || isSpamContent([d.first_name, d.last_name], d.message)) {
+          console.info("Envío descartado por filtro antispam: candidatura");
+          return Response.json({ ok: true });
+        }
 
         // Título de la oferta leído en servidor (solo ofertas publicadas).
         const url = (process.env["VITE_SUPABASE_URL"] ?? import.meta.env.VITE_SUPABASE_URL) as string;
@@ -100,15 +104,14 @@ export const Route = createFileRoute("/api/public/application-email")({
             html: confirmationEmail({
               logoUrl,
               heading: "Hemos recibido tu candidatura",
-              name: d.first_name,
               paragraphs: [
-                `Hemos recibido correctamente tu candidatura para la oferta “${title}”.`,
+                "Hemos recibido correctamente tu candidatura.",
                 "Nuestro equipo revisará tu perfil y se pondrá en contacto contigo si tu candidatura continúa en el proceso de selección.",
                 "Gracias por tu interés en formar parte de IDC Tecnología.",
               ],
             }),
             subject: "Hemos recibido tu candidatura - IDC Tecnología",
-            text: `Hola ${d.first_name},\n\nHemos recibido correctamente tu candidatura para la oferta “${title}”.\n\nNuestro equipo revisará tu perfil y se pondrá en contacto contigo si tu candidatura continúa en el proceso de selección.\n\nEste es un mensaje automático. Por favor, no respondas a este correo.\n\nGracias por tu interés en formar parte de IDC Tecnología.`,
+            text: `Hola,\n\nHemos recibido correctamente tu candidatura.\n\nNuestro equipo revisará tu perfil y se pondrá en contacto contigo si tu candidatura continúa en el proceso de selección.\n\nEste es un mensaje automático. Por favor, no respondas a este correo.\n\nGracias por tu interés en formar parte de IDC Tecnología.`,
           });
         } catch (error) {
           logEmailError("candidatura-confirmacion", error);

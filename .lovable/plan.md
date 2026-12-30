@@ -6,7 +6,7 @@ La página Servicios presenta tres tarjetas: «Ingeniería para la Automatizaci�
 
 Las tarjetas de mantenimiento y distribución contienen una imagen, un título, una descripción, una lista breve y el enlace «Conocer servicio», que actualmente lleva a `/servicios`.
 
-No se sustituirá ninguno de esos contenidos. Se añadirá únicamente un enlace «Ver más» en cada una de las dos tarjetas, conservando sus imágenes, textos, listas, estilos y enlace existente. La tarjeta de Ingeniería quedará intacta.
+Se cambiará únicamente el destino del enlace «Conocer servicio» existente: en Mantenimiento Industrial llevará a `/servicios/mantenimiento-industrial` y en Distribución Técnica a `/servicios/distribucion-tecnica`. No se añadirá ningún enlace nuevo ni se cambiarán las imágenes, textos, listas o estilos. La tarjeta de Ingeniería quedará intacta, incluido su enlace actual a `/servicios`.
 
 ## 2. Ajuste mínimo necesario en Contacto
 
@@ -66,7 +66,7 @@ Estas descripciones se redactarán únicamente para los metadatos; no sustituyen
 ## 6. Detalles técnicos y archivos previstos
 
 - Crear `src/routes/servicios_.mantenimiento-industrial.tsx` y `src/routes/servicios_.distribucion-tecnica.tsx`. El nombre con guion bajo permite mantener las URL solicitadas sin convertir la página actual Servicios en un contenedor ni mostrar su contenido encima de las nuevas páginas.
-- Modificar `src/components/sections/Services.tsx` únicamente para añadir los dos enlaces «Ver más».
+- Modificar `src/components/sections/Services.tsx` únicamente para cambiar el destino de los enlaces «Conocer servicio» de Mantenimiento Industrial y Distribución Técnica, sin añadir enlaces nuevos ni modificar el de Ingeniería.
 - Modificar `src/components/layout/SiteHeader.tsx` únicamente para añadir las dos direcciones a `DARK_TOP_ROUTES`.
 - Modificar `src/routes/contacto.tsx` únicamente para validar y aplicar los valores iniciales opcionales de servicio y mensaje. Usar la validación de búsqueda admitida por el router, sin añadir dependencias.
 - Si hace falta separar la selección de valores iniciales para probarla, añadir un helper pequeño fuera de `src/routes` y su prueba en `src/test`.
@@ -77,7 +77,7 @@ No cambiar el menú, otras divisiones, otras secciones, el pie, las imágenes ex
 ## 7. Comprobaciones y entrega
 
 - Comprobar las dos páginas y sus textos contra el mensaje original.
-- Verificar «Ver más» desde Inicio y Servicios para ambas divisiones.
+- Verificar «Conocer servicio» desde Inicio y Servicios para ambas divisiones, y comprobar que el enlace de Ingeniería conserva su destino actual.
 - Comprobar en escritorio y móvil de 390 px la lectura de las páginas y la cabecera arriba y con scroll, sin corregir otros problemas de la cabecera ajenos a este cambio.
 - Probar que cada botón abre Contacto con el servicio y mensaje exactos, que ambos siguen siendo editables y que entrar sin valores conserva el formulario vacío.
 - Añadir y ejecutar una prueba pequeña de la selección de valores iniciales, incluyendo servicio desconocido y ausencia de valores. No realizar envíos reales de correo.

@@ -7,6 +7,8 @@ import logoLight from "@/assets/idc-logo-claro.png";
 
 const DARK_TOP_ROUTES = new Set([
   "/servicios",
+  "/servicios/mantenimiento-industrial",
+  "/servicios/distribucion-tecnica",
   "/proyectos",
   "/trabaja-con-nosotros",
   "/contacto",

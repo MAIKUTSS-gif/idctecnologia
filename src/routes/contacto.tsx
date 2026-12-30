@@ -3,8 +3,13 @@ import { useState } from "react";
 import { Mail, Phone, MapPin, Send, CheckCircle2, MessageCircle } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
+import { getContactPrefill } from "@/lib/contact-prefill";
 
 export const Route = createFileRoute("/contacto")({
+  validateSearch: (search: Record<string, unknown>): { service?: string; message?: string } => ({
+    ...(typeof search["service"] === "string" ? { service: search["service"] } : {}),
+    ...(typeof search["message"] === "string" ? { message: search["message"] } : {}),
+  }),
   head: () => ({
     meta: [
       { title: "Contacto — Solicita presupuesto industrial | IDC Tecnología" },
@@ -26,6 +31,8 @@ const schema = z.object({
 });
 
 function ContactPage() {
+  const search = Route.useSearch();
+  const prefill = getContactPrefill(search);
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -102,7 +109,7 @@ function ContactPage() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form key={JSON.stringify(prefill)} onSubmit={handleSubmit} className="space-y-5">
                 <h2 className="font-display text-3xl font-semibold tracking-tight">
                   Solicitar presupuesto
                 </h2>
@@ -123,7 +130,7 @@ function ContactPage() {
                   </label>
                   <select
                     name="service"
-                    defaultValue=""
+                    defaultValue={prefill.service}
                     className="h-12 w-full rounded-xl border border-input bg-background px-4 text-sm focus:border-electric focus:outline-none focus:ring-2 focus:ring-electric/30"
                   >
                     <option value="" disabled>Selecciona un servicio</option>
@@ -142,6 +149,7 @@ function ContactPage() {
                   </label>
                   <textarea
                     name="message"
+                    defaultValue={prefill.message}
                     rows={5}
                     placeholder="Cuéntanos sobre tu proyecto, objetivos y plazos…"
                     className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm focus:border-electric focus:outline-none focus:ring-2 focus:ring-electric/30"

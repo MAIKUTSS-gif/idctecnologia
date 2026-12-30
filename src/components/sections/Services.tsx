@@ -85,7 +85,7 @@ export function Services() {
                 </ul>
 
                 <Link
-                  to="/servicios"
+                  to={s.title === "Mantenimiento Industrial" ? "/servicios/mantenimiento-industrial" : s.title === "Distribución Técnica" ? "/servicios/distribucion-tecnica" : "/servicios"}
                   className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:gap-2.5"
                 >
                   Conocer servicio <ArrowUpRight className="h-4 w-4" />

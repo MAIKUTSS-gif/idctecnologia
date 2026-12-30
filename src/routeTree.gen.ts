@@ -28,6 +28,8 @@ import { Route as EmpleoIdRouteImport } from './routes/empleo.$id'
 import { Route as IntranetIndexRouteImport } from './routes/intranet.index'
 import { Route as IntranetBuzonRouteImport } from './routes/intranet.buzon'
 import { Route as IntranetLoginRouteImport } from './routes/intranet.login'
+import { Route as ServiciosDistribucionTecnicaRouteImport } from './routes/servicios_.distribucion-tecnica'
+import { Route as ServiciosMantenimientoIndustrialRouteImport } from './routes/servicios_.mantenimiento-industrial'
 import { Route as ApiPublicApplicationEmailRouteImport } from './routes/api/public/application-email'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as IntranetNoticiasIdRouteImport } from './routes/intranet.noticias.$id'
@@ -127,6 +129,18 @@ const IntranetLoginRoute = IntranetLoginRouteImport.update({
   path: '/intranet/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServiciosDistribucionTecnicaRoute =
+  ServiciosDistribucionTecnicaRouteImport.update({
+    id: '/servicios_/distribucion-tecnica',
+    path: '/servicios/distribucion-tecnica',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServiciosMantenimientoIndustrialRoute =
+  ServiciosMantenimientoIndustrialRouteImport.update({
+    id: '/servicios_/mantenimiento-industrial',
+    path: '/servicios/mantenimiento-industrial',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicApplicationEmailRoute =
   ApiPublicApplicationEmailRouteImport.update({
     id: '/api/public/application-email',
@@ -163,6 +177,8 @@ export interface FileRoutesByFullPath {
   '/empleo/$id': typeof EmpleoIdRoute
   '/intranet/buzon': typeof IntranetBuzonRoute
   '/intranet/login': typeof IntranetLoginRoute
+  '/servicios/distribucion-tecnica': typeof ServiciosDistribucionTecnicaRoute
+  '/servicios/mantenimiento-industrial': typeof ServiciosMantenimientoIndustrialRoute
   '/intranet/': typeof IntranetIndexRoute
   '/api/public/application-email': typeof ApiPublicApplicationEmailRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -187,6 +203,8 @@ export interface FileRoutesByTo {
   '/empleo/$id': typeof EmpleoIdRoute
   '/intranet/buzon': typeof IntranetBuzonRoute
   '/intranet/login': typeof IntranetLoginRoute
+  '/servicios/distribucion-tecnica': typeof ServiciosDistribucionTecnicaRoute
+  '/servicios/mantenimiento-industrial': typeof ServiciosMantenimientoIndustrialRoute
   '/intranet': typeof IntranetIndexRoute
   '/api/public/application-email': typeof ApiPublicApplicationEmailRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -212,6 +230,8 @@ export interface FileRoutesById {
   '/empleo/$id': typeof EmpleoIdRoute
   '/intranet/buzon': typeof IntranetBuzonRoute
   '/intranet/login': typeof IntranetLoginRoute
+  '/servicios_/distribucion-tecnica': typeof ServiciosDistribucionTecnicaRoute
+  '/servicios_/mantenimiento-industrial': typeof ServiciosMantenimientoIndustrialRoute
   '/intranet/': typeof IntranetIndexRoute
   '/api/public/application-email': typeof ApiPublicApplicationEmailRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -238,6 +258,8 @@ export interface FileRouteTypes {
     | '/empleo/$id'
     | '/intranet/buzon'
     | '/intranet/login'
+    | '/servicios/distribucion-tecnica'
+    | '/servicios/mantenimiento-industrial'
     | '/intranet/'
     | '/api/public/application-email'
     | '/api/public/contact'
@@ -262,6 +284,8 @@ export interface FileRouteTypes {
     | '/empleo/$id'
     | '/intranet/buzon'
     | '/intranet/login'
+    | '/servicios/distribucion-tecnica'
+    | '/servicios/mantenimiento-industrial'
     | '/intranet'
     | '/api/public/application-email'
     | '/api/public/contact'
@@ -286,6 +310,8 @@ export interface FileRouteTypes {
     | '/empleo/$id'
     | '/intranet/buzon'
     | '/intranet/login'
+    | '/servicios_/distribucion-tecnica'
+    | '/servicios_/mantenimiento-industrial'
     | '/intranet/'
     | '/api/public/application-email'
     | '/api/public/contact'
@@ -311,6 +337,8 @@ export interface RootRouteChildren {
   EmpleoIdRoute: typeof EmpleoIdRoute
   IntranetBuzonRoute: typeof IntranetBuzonRoute
   IntranetLoginRoute: typeof IntranetLoginRoute
+  ServiciosDistribucionTecnicaRoute: typeof ServiciosDistribucionTecnicaRoute
+  ServiciosMantenimientoIndustrialRoute: typeof ServiciosMantenimientoIndustrialRoute
   IntranetIndexRoute: typeof IntranetIndexRoute
   ApiPublicApplicationEmailRoute: typeof ApiPublicApplicationEmailRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
@@ -452,6 +480,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IntranetLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/servicios_/distribucion-tecnica': {
+      id: '/servicios_/distribucion-tecnica'
+      path: '/servicios/distribucion-tecnica'
+      fullPath: '/servicios/distribucion-tecnica'
+      preLoaderRoute: typeof ServiciosDistribucionTecnicaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios_/mantenimiento-industrial': {
+      id: '/servicios_/mantenimiento-industrial'
+      path: '/servicios/mantenimiento-industrial'
+      fullPath: '/servicios/mantenimiento-industrial'
+      preLoaderRoute: typeof ServiciosMantenimientoIndustrialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/application-email': {
       id: '/api/public/application-email'
       path: '/api/public/application-email'
@@ -495,6 +537,8 @@ const rootRouteChildren: RootRouteChildren = {
   EmpleoIdRoute: EmpleoIdRoute,
   IntranetBuzonRoute: IntranetBuzonRoute,
   IntranetLoginRoute: IntranetLoginRoute,
+  ServiciosDistribucionTecnicaRoute: ServiciosDistribucionTecnicaRoute,
+  ServiciosMantenimientoIndustrialRoute: ServiciosMantenimientoIndustrialRoute,
   IntranetIndexRoute: IntranetIndexRoute,
   ApiPublicApplicationEmailRoute: ApiPublicApplicationEmailRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,

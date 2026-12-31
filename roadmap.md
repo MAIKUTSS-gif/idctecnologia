@@ -1,5 +1,6 @@
 # Trabajo pendiente
-- [ ] Crear las dos páginas con los textos literales y sus metadatos.
-- [ ] Cambiar solo los destinos de «Conocer servicio» y añadir las páginas oscuras.
-- [ ] Aplicar valores iniciales editables en Contacto y probarlos.
-- [ ] Comprobar escritorio/móvil, typecheck y producción.
+- [x] Crear las dos páginas con los textos literales y sus metadatos.
+- [x] Cambiar solo los destinos de «Conocer servicio» y añadir las páginas oscuras.
+- [x] Aplicar valores iniciales editables en Contacto y probarlos.
+- [x] Comprobar escritorio/móvil y typecheck.
+- [x] Completar la compilación de producción.

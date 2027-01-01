@@ -1,7 +1,15 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronDown } from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { ChevronDown, Menu } from "lucide-react";
 import logo from "@/assets/idc-logo.png";
 import logoLight from "@/assets/idc-logo-claro.png";
 
@@ -35,6 +43,7 @@ const NAV = [
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [empresaOpen, setEmpresaOpen] = useState(false);
   const empresaRef = useRef<HTMLDivElement>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -100,7 +109,83 @@ export function SiteHeader() {
             />
           </Link>
 
-          <nav className="flex items-center gap-0.5 sm:gap-1">
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                aria-label="Abrir menú"
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors duration-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring lg:hidden ${
+                  onDark
+                    ? "text-white hover:bg-white/10"
+                    : "text-foreground/80 hover:bg-foreground/5"
+                }`}
+              >
+                <Menu className="h-6 w-6" aria-hidden="true" />
+              </button>
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              className="flex w-[min(88vw,360px)] flex-col border-border/60 bg-surface-elevated p-0 sm:max-w-[360px]"
+            >
+              <SheetHeader className="border-b border-border/60 px-6 py-5 text-left">
+                <SheetTitle className="font-display text-xl">Menú</SheetTitle>
+                <SheetDescription className="sr-only">
+                  Navegación principal de IDC Tecnología
+                </SheetDescription>
+              </SheetHeader>
+              <div className="flex-1 overflow-y-auto px-4 py-4">
+                <nav aria-label="Navegación móvil" className="flex flex-col gap-1">
+                  {NAV.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setMobileOpen(false)}
+                      className="block rounded-xl px-4 py-3 text-base font-medium transition-colors"
+                      activeProps={{ className: "bg-electric/10 text-primary" }}
+                      inactiveProps={{
+                        className: "text-foreground/80 hover:bg-foreground/5 hover:text-foreground",
+                      }}
+                      activeOptions={{ exact: item.to === "/" }}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </nav>
+
+                <div className="mt-4 border-t border-border/60 pt-4">
+                  <p className="px-4 pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                    Empresa
+                  </p>
+                  <nav aria-label="Empresa" className="flex flex-col gap-1">
+                    {EMPRESA_ITEMS.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={() => setMobileOpen(false)}
+                        className={`block rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                          pathname === item.to
+                            ? "bg-electric/10 text-primary"
+                            : "text-foreground/80 hover:bg-foreground/5 hover:text-foreground"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </nav>
+                </div>
+
+                <div className="mt-6 px-2 pb-2">
+                  <Button asChild variant="hero" size="lg" className="w-full">
+                    <Link to="/contacto" onClick={() => setMobileOpen(false)}>
+                      Solicitar presupuesto
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+
+          <nav className="hidden items-center gap-0.5 sm:gap-1 lg:flex">
             {NAV.map((item) => (
               <Link
                 key={item.to}
@@ -157,7 +242,7 @@ export function SiteHeader() {
             </div>
           </nav>
 
-          <div className="hidden items-center gap-2 sm:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             <Button asChild variant="hero" size="default">
               <Link to="/contacto">Solicitar presupuesto</Link>
             </Button>
